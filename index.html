@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Makanan Sehat: Karbohidrat, Protein, dan Serat</title>
+<meta name="claude:search" content="Halaman belajar interaktif bergaya kartun tentang makanan sehat. Memperkenalkan karbohidrat, protein, dan serat beserta fungsi dan sumber makanannya, lalu ada permainan menyusun piring makan seimbang. Mirip media pembelajaran gizi untuk anak sekolah.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2fbef;--card:#fff;--ink:#2d3a2a;--mute:#66765f;--line:#d7ecd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161d15;--card:#212b20;--ink:#eaf5e6;--mute:#a9bba3;--line:#34452f}}
+:root[data-theme="dark"]{--bg:#161d15;--card:#212b20;--ink:#eaf5e6;--mute:#a9bba3;--line:#34452f}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;line-height:1.5}
+header{text-align:center;padding:18px 14px 4px}
+h1{margin:0;font-size:clamp(1.4rem,4vw,2.1rem)}
+header p{margin:4px 0 0;color:var(--mute)}
+main{max-width:900px;margin:0 auto;padding:12px 14px 30px;display:flex;flex-direction:column;gap:16px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;font-weight:800;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+button.tab.on{background:var(--c);border-color:var(--c);color:#fff}
+.card{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:18px;display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+@media (max-width:620px){.card{grid-template-columns:1fr;justify-items:center;text-align:left}}
+.mascot{width:140px;height:140px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:68px;box-shadow:0 8px 0 rgba(0,0,0,.12);animation:bob 2.6s ease-in-out infinite;position:relative}
+.mascot:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 -10px 0 rgba(0,0,0,.1)}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+.bubble{position:relative;background:var(--c);color:#fff;border-radius:18px;padding:10px 14px;font-weight:800;margin-bottom:12px;animation:pop .45s ease}
+.bubble:after{content:"";position:absolute;left:26px;bottom:-9px;border:9px solid transparent;border-top-color:var(--c);border-bottom:0}
+@media (max-width:620px){.bubble:after{left:50%}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+h2{margin:0 0 6px;font-size:1.35rem}
+h3{margin:14px 0 6px;font-size:1.05rem}
+p{margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:1rem;padding:6px 12px}
+.chip.on{border-color:var(--c);background:var(--c);color:#fff}
+.say{margin-top:10px;background:var(--bg);border-radius:14px;padding:8px 12px;min-height:44px}
+.fact{margin-top:10px;background:var(--bg);border-radius:14px;padding:8px 12px;font-size:.95rem}
+section.game{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:18px}
+.foods{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.foods button{font-size:1.5rem;padding:4px 12px;line-height:1.3}
+.foods button small{display:block;font-size:.7rem;font-weight:700;color:var(--mute)}
+.foods button:active{transform:scale(.92)}
+.plate{width:min(260px,80vw);aspect-ratio:1;border-radius:50%;margin:10px auto;background:var(--bg);border:10px solid var(--line);box-shadow:inset 0 0 0 6px var(--card);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:26px;font-size:2.1rem}
+.plate span{animation:pop .35s ease;cursor:pointer}
+.meter{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.meter div{border-radius:999px;padding:5px 12px;font-weight:800;background:var(--bg);border:3px solid var(--line)}
+.meter div.ok{background:var(--c);border-color:var(--c);color:#fff}
+#msg{text-align:center;font-weight:800;margin:12px 0 8px;min-height:3em}
+</style>
+</head>
+<body>
+<header>
+<h1>🥗 Makanan Sehat</h1>
+<p>Kenalan dengan karbohidrat, protein, dan serat!</p>
+</header>
+<main>
+<div class="tabs" id="tabs"></div>
+<div class="card" id="card"></div>
+<section class="game">
+<h2>🍽️ Susun Piringku</h2>
+<p>Klik makanan untuk menaruhnya di piring. Klik makanan di piring untuk mengambilnya lagi. Bisakah kamu membuat piring yang lengkap?</p>
+<div class="foods" id="foods"></div>
+<div class="plate" id="plate"></div>
+<div class="meter" id="meter"></div>
+<div id="msg"></div>
+<div style="text-align:center"><button id="clear">🧹 Kosongkan piring</button></div>
+</section>
+</main>
+<script>
+var N={
+k:{n:"Karbohidrat",m:"🍚",c:"#e08a1e",s:"Halo, aku Karbohidrat, si Pemberi Tenaga!",
+t:"Aku sumber tenaga utama tubuhmu. Di dalam pencernaan, aku diubah menjadi gula sederhana bernama glukosa, lalu dibawa darah ke otot dan otak supaya kamu bisa bergerak, belajar, dan bermain.",
+tip:"Pilih karbohidrat yang masih utuh seperti nasi merah, ubi, jagung, dan oat karena lebih banyak seratnya. Kurangi minuman dan jajanan yang sangat manis.",
+fakta:"Setiap 1 gram karbohidrat menghasilkan sekitar 4 kalori.",
+fo:[["🍚","Nasi","Aku nasi, karbohidrat andalan banyak orang Indonesia. Nasi merah lebih kaya serat dibanding nasi putih."],["🍞","Roti","Aku roti. Pilih roti gandum utuh supaya seratnya lebih banyak."],["🥔","Kentang","Aku kentang. Direbus atau dikukus lebih sehat daripada digoreng."],["🍠","Ubi","Aku ubi. Selain karbohidrat, aku juga punya serat dan vitamin A."],["🌽","Jagung","Aku jagung. Biji-bijianku memberi tenaga sekaligus serat."]]},
+p:{n:"Protein",m:"🍗",c:"#d64550",s:"Hai, aku Protein, si Pembangun Tubuh!",
+t:"Aku tersusun dari butiran kecil bernama asam amino. Aku membangun dan memperbaiki otot, kulit, rambut, dan sel tubuh yang rusak. Aku juga dipakai untuk membuat enzim, hormon, dan antibodi pelawan kuman.",
+tip:"Variasikan sumbernya: protein hewani seperti telur, ikan, ayam, dan susu, serta protein nabati seperti tempe, tahu, dan kacang-kacangan.",
+fakta:"Anak yang sedang tumbuh sangat membutuhkan protein untuk membangun tubuhnya.",
+fo:[["🥚","Telur","Aku telur. Satu butirku mengandung protein lengkap dan murah."],["🐟","Ikan","Aku ikan. Selain protein, aku punya lemak baik yang bagus untuk otak."],["🍗","Ayam","Aku ayam. Dagingku kaya protein, lebih sehat jika dipanggang atau direbus."],["🫘","Tempe","Aku tempe, protein nabati dari kedelai. Aku juga memberi serat."],["🥛","Susu","Aku susu. Aku punya protein dan kalsium untuk tulang dan gigi."]]},
+s:{n:"Serat",m:"🥦",c:"#3d9a4a",s:"Hore, aku Serat, si Pelancar Pencernaan!",
+t:"Aku bagian dari tumbuhan yang tidak dicerna oleh enzim tubuh manusia. Karena itu aku lewat sampai usus besar, membuat feses lembut sehingga buang air besar lancar. Aku juga membuatmu kenyang lebih lama dan membantu menjaga gula darah serta kolesterol.",
+tip:"Makan sayur dan buah setiap hari, dan jangan lupa minum air putih supaya seratku bekerja dengan baik. Orang dewasa butuh sekitar 25 sampai 30 gram serat per hari.",
+fakta:"Serat ada dua jenis: serat larut air (misalnya pada apel dan oat) dan serat tidak larut air (misalnya pada sayuran hijau).",
+fo:[["🥦","Brokoli","Aku brokoli. Sayur hijauku kaya serat dan vitamin."],["🥕","Wortel","Aku wortel. Aku punya serat dan vitamin A untuk mata."],["🍎","Apel","Aku apel. Makan aku bersama kulitnya supaya seratnya ikut termakan."],["🥬","Sayur hijau","Aku sayur hijau seperti bayam dan kangkung. Seratku melancarkan perutmu."],["🍌","Pisang","Aku pisang. Aku punya serat dan tenaga untuk aktivitasmu."]]}
+};
+var card=document.getElementById("card"),tabs=document.getElementById("tabs"),cur="k";
+Object.keys(N).forEach(function(k){var b=document.createElement("button");b.className="tab";b.id="tab"+k;b.textContent=N[k].m+" "+N[k].n;b.onclick=function(){pick(k)};b.style.setProperty("--c",N[k].c);tabs.appendChild(b)});
+function pick(k){
+ cur=k;var d=N[k];
+ document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.id==="tab"+k)});
+ card.style.setProperty("--c",d.c);
+ var ch=d.fo.map(function(f,i){return '<button class="chip" data-i="'+i+'">'+f[0]+" "+f[1]+"</button>"}).join("");
+ card.innerHTML='<div class="mascot">'+d.m+'</div><div><div class="bubble">'+d.s+'</div><h2>'+d.n+'</h2><p>'+d.t+'</p><div class="fact">💡 '+d.fakta+'</div><h3>Sumber makanan (klik untuk berkenalan)</h3><div class="chips">'+ch+'</div><div class="say" id="say">👆 Klik salah satu makanan.</div><h3>Tips sehat</h3><p>'+d.tip+'</p><button id="listen" style="margin-top:6px">🔊 Dengarkan</button></div>';
+ card.querySelectorAll(".chip").forEach(function(c){c.onclick=function(){
+  card.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+  document.getElementById("say").textContent=d.fo[c.dataset.i][2];}});
+ document.getElementById("listen").onclick=function(){speak(d.s+" "+d.t)};
+}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="id-ID";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+pick("k");
+var plate=[],foods=document.getElementById("foods"),pl=document.getElementById("plate"),meter=document.getElementById("meter"),msg=document.getElementById("msg");
+var all=[];
+Object.keys(N).forEach(function(k){N[k].fo.slice(0,4).forEach(function(f){all.push({e:f[0],n:f[1],k:k})})});
+all.forEach(function(f,i){var b=document.createElement("button");b.innerHTML=f.e+"<small>"+f.n+"</small>";b.onclick=function(){if(plate.length<6){plate.push(i);draw()}else msg.textContent="Piringnya sudah penuh. Klik makanan di piring untuk mengambilnya."};foods.appendChild(b)});
+document.getElementById("clear").onclick=function(){plate=[];draw()};
+function draw(){
+ pl.innerHTML="";
+ plate.forEach(function(i,j){var s=document.createElement("span");s.textContent=all[i].e;s.onclick=function(){plate.splice(j,1);draw()};pl.appendChild(s)});
+ var cnt={k:0,p:0,s:0};plate.forEach(function(i){cnt[all[i].k]++});
+ meter.innerHTML="";
+ Object.keys(N).forEach(function(k){var d=document.createElement("div");d.style.setProperty("--c",N[k].c);if(cnt[k])d.className="ok";d.textContent=N[k].m+" "+N[k].n+": "+cnt[k];meter.appendChild(d)});
+ var miss=Object.keys(N).filter(function(k){return !cnt[k]}).map(function(k){return N[k].n.toLowerCase()});
+ if(!plate.length)msg.textContent="Piringmu masih kosong. Ayo pilih makanan!";
+ else if(!miss.length)msg.textContent="🎉 Hebat! Piringmu sudah punya karbohidrat, protein, dan serat. Ingat, sayur dan buah sebaiknya mengisi sekitar separuh piring.";
+ else msg.textContent="Hampir! Piringmu belum punya "+miss.join(" dan ")+".";
+}
+draw();
+</script>
+</body>
+</html>
